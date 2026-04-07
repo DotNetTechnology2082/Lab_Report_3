@@ -2,23 +2,29 @@
 
 class Program
 {
-    static void Main(string[] args)
+    static void Main()
     {
-        // Taking input
-        Console.Write("Enter your name: ");
+        // Input section
+        Console.Write("please enter your name: ");
         string name = Console.ReadLine();
 
-        Console.Write("Enter your age: ");
-        int age = Convert.ToInt32(Console.ReadLine());
+        Console.Write("please mention your age: ");
+        int age;
+        while (!int.TryParse(Console.ReadLine(), out age))
+        {
+            Console.Write("Please enter a valid age: ");
+        }
 
-        Console.Write("Enter your address: ");
+        Console.Write("enter your address: ");
         string address = Console.ReadLine();
 
-        // Display formatted output
-        Console.WriteLine("\n===== Student Information =====");
-        Console.WriteLine("Name    : " + name);
-        Console.WriteLine("Age     : " + age);
-        Console.WriteLine("Address : " + address);
-        Console.WriteLine("================================");
+        // Display section
+
+        Console.WriteLine($"Name    : {name}");
+        Console.WriteLine($"Age     : {age}");
+        Console.WriteLine($"Address : {address}");
+
+
+        Console.ReadKey();
     }
 }
